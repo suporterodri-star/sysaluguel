@@ -1,0 +1,29 @@
+import React, { useEffect, useState } from 'react';
+import { onAuthStateChanged, signInAnonymously } from 'firebase/auth';
+import { auth, db } from '../firebase';
+import type { User } from 'firebase/auth';
+import { FirebaseContext } from './FirebaseContext';
+
+export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser);
+      setLoading(false);
+    });
+
+    if (!auth.currentUser) {
+      signInAnonymously(auth);
+    }
+
+    return () => unsubscribe();
+  }, []);
+
+  return (
+    <FirebaseContext.Provider value={{ user, db, auth, loading }}>
+      {children}
+    </FirebaseContext.Provider>
+  );
+};
