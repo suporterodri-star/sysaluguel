@@ -1,5 +1,12 @@
 import StatsCard from '../../common/StatsCard';
 import RecentPaymentsTable from './RecentPaymentsTable';
+// ✅ Adicione memoização:
+import { memo, useMemo } from 'react';
+
+const Dashboard = memo(() => {
+  const stats = useMemo(() => calculateStats(data), [data]);
+  return (...)
+});
 
 const Dashboard = () => {
   // Dados mockados - substitua por dados reais do Firebase

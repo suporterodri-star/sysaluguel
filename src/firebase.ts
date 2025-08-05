@@ -4,13 +4,14 @@ import { getAuth } from 'firebase/auth';
 
 // Configuração do Firebase - substitua com suas credenciais
  const firebaseConfig = {
-  apiKey: "AIzaSyBifpF8L78nTyd3QizPKrZTYKPXxt9LzTw",
-  authDomain: "imobsys-c8317.firebaseapp.com",
-  projectId: "imobsys-c8317",
-  storageBucket: "imobsys-c8317.firebasestorage.app",
-  messagingSenderId: "166956585366",
-  appId: "1:166956585366:web:c158670bd5e3dced3dcdb7",
-  measurementId: "G-GBGLJ1MVJ8"
+  const firebaseConfig = {
+  apiKey: "AIzaSyC32rA-3y9c2JtpUaVEoShADqiELCfuDGU",
+  authDomain: "imobsys-ed0b2.firebaseapp.com",
+  projectId: "imobsys-ed0b2",
+  storageBucket: "imobsys-ed0b2.firebasestorage.app",
+  messagingSenderId: "1085410754462",
+  appId: "1:1085410754462:web:7e024d86a436d8cd06a08f",
+  measurementId: "G-BH2KDPBJTP"
 };
 
 // Inicialize o Firebase

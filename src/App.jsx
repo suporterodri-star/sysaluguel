@@ -1,15 +1,12 @@
-import { BrowserRouter as Router } from 'react-router-dom';
-import Layout from './components/Layout';
-import AppRoutes from './routes';
+import { ErrorBoundary } from 'react-error-boundary';
+import { AuthProvider } from '@/context/AuthContext';
 
 function App() {
   return (
-    <Router>
-      <Layout>
-        <AppRoutes />
-      </Layout>
-    </Router>
+    <ErrorBoundary FallbackComponent={ErrorFallback}>
+      <AuthProvider>
+        {/* Rotas existentes */}
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }
-
-export default App;
